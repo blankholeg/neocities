@@ -15,7 +15,7 @@
         .main > img{
             position: absolute;
             width: 300px;
-            transition: all 1s;
+            transition: width 1s, height 1s, right 1s, bottom 1s;
         }
         .main > img.middle{
             right: calc(50% - 150px);
@@ -34,17 +34,9 @@
         <div class="main"> 
             <img src="images/Land Of The Sun.png" style="bottom: 0">
             <img src="images/placeholder.png" style="right: 0">
-            <img src="images/placeholder.png" class="middle" onclick='characterFolder({
-                "Name": "Mira Stella",
-                "Alias": "Mira<br>Blankhole<br>Sunrise",
-                "Age": "18",
-                "Gender": "Female (She/Any)",
-                "Species": "Human",
-                "Residence": "Earth, Brazil",
-                "imgsrc": "images/placeholder.png"
-            })'>
+            <img src="images/placeholder.png" class="middle" onclick='characterFolder(charactersInPage.MiraStella)'>
         </div>
-    </body>
+    </body> 
     <script>
         function startup() {
             let shadow = document.querySelector(".shadow")
@@ -58,9 +50,29 @@
                     unfocus(image)
                 })
             }
-        }
-        window.onload = startup
 
+            // For Link Purposes (Directing To A Character)
+            searchParameters = new URLSearchParams(window.location.search);
+            if (searchParameters.has("character")) {
+	            characterFolder(charactersInPage[searchParameters.get("character")])
+            }
+        }
+        window.addEventListener("load", ()=> {
+            startup()
+        })
+
+        charactersInPage = {
+            "MiraStella": {
+                "Name": "Mira Stella",
+                "Alias": "Mira<br>Blankhole<br>Sunrise",
+                "Age": "18",
+                "Gender": "Female (She/Any)",
+                "Species": "Human",
+                "Residence": "Earth, Brazil",
+                "imgsrc": "images/placeholder.png",
+                "basicInfo": "Mira Stella is the creator of the little Website you're seeing right now! I uh don't really know what do add in here. You can talk to me if you want to know more about me :]"
+            }
+        }
         goBackButton()
     </script>
 </html>

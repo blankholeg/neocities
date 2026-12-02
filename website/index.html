@@ -50,6 +50,11 @@
     .card > h2{
         font-size: 2.5em;
         transition: top 1s;
+        height: 50px;
+        top: calc(50% - 25px);
+    }
+    .card:hover > h2{
+        top: 10%
     }
     .card > p{
         font-size: 1.5em;
@@ -93,16 +98,15 @@
             cards[i].p = cards[i].getElementsByTagName("p")[0];
             cards[i].h2 = cards[i].getElementsByTagName("h2")[0];
 
-            cards[i].h2.style.top = (cards[i].clientHeight/2 - cards[i].h2.clientHeight/2)+"px";
+            //cards[i].h2.style.top = (cards[i].clientHeight/2 - cards[i].h2.clientHeight/2)+"px";
 
             cards[i].addEventListener("mouseover", () => {
                 cards[i].style.boxShadow = "#000000 "+ (7*(i-1)) +"px 20px";
-                cards[i].h2.style.top = "10%";
             })
 
             cards[i].addEventListener("mouseout", () => {
                 cards[i].style.boxShadow = "#000000 0px 0px";
-                cards[i].h2.style.top = (cards[i].clientHeight/2 - cards[i].h2.clientHeight/2)+"px";
+                //cards[i].h2.style.top = "calc( 1px)";
             })
         }
     </script>

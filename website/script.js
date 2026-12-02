@@ -84,42 +84,7 @@ function characterFolder(character) {
             }
         })
     }
-    function setSectionInformation() {
-        let header = document.createElement("h1")
-        content.appendChild(header)
-        header.innerText = character.Name
-
-        let table = document.createElement("table")
-        table.className = "infobox"
-        content.appendChild(table)
-
-        let imageheader = document.createElement("tr")
-        imageheader.className = "image"
-        table.appendChild(imageheader)
-        let th1 = document.createElement("th")
-        th1.setAttribute("colspan", 2)
-        imageheader.appendChild(th1)
-        let img = document.createElement("img")
-        img.src = character.imgsrc
-        th1.appendChild(img)
-
-        infoboxRows = ["Name", "Alias", "Age", "Gender", "Species", "Residence"]
-        for (i in infoboxRows) {
-            let tableRow = document.createElement("tr")
-            table.appendChild(tableRow)
-            let infoType = document.createElement("th")
-            tableRow.appendChild(infoType)
-            infoType.innerHTML = infoboxRows[i]
-            let info = document.createElement("td")
-            tableRow.appendChild(info)
-            info.innerHTML = character[infoboxRows[i]]
-        }
-
-        let introductionParagraph  = document.createElement("p")
-        content.appendChild(introductionParagraph)
-        introductionParagraph.innerText = "Lorem ipsum dolor sit amet consectetur adipisicing elit. Magni at optio, cupiditate libero quis minima distinctio id, quidem, esse fugit officiis error eius autem ex delectus quas nostrum voluptas eveniet."
-
-    }
+    
     function activateThisButton(button) {
         if (currentActiveButton) {
             currentActiveButton.removeAttribute("disabled")
@@ -130,9 +95,43 @@ function characterFolder(character) {
         button.className = "on"
         currentActiveButton = button
     }
-    // Content
 
+    let linker = document.createElement("img")
+    mainBody.appendChild(linker) // Continue Here Tomorrow
+    
+    function setSectionInformation() {
+        let header = document.createElement("h1")
+        content.appendChild(header)
+        header.innerText = character.Name ? character.Name : "Jean Someone"
 
+        let table = document.createElement("table")
+        table.className = "infobox"
+        content.appendChild(table)
+
+        let imageheader = document.createElement("tr")
+        imageheader.className = "image"
+        table.appendChild(imageheader)
+        let img = document.createElement("img")
+        img.src = character.imgsrc ? character.imgsrc : "images/placeholder.png"
+        imageheader.appendChild(img)
+
+        infoboxRows = ["Name", "Alias", "Age", "Gender", "Species", "Residence"]
+        for (info of infoboxRows) {
+            let tableRow = document.createElement("tr")
+            table.appendChild(tableRow)
+            let infoType = document.createElement("th")
+            tableRow.appendChild(infoType)
+            infoType.innerHTML = info
+            let infoCell = document.createElement("td")
+            tableRow.appendChild(infoCell)
+            infoCell.innerHTML = character[info] ? character[info] : "N/A"
+        }
+
+        let basicInfoParagraph  = document.createElement("p")
+        content.appendChild(basicInfoParagraph)
+        basicInfoParagraph.innerText = character.basicInfo ? character.basicInfo : "Lorem, ipsum dolor sit amet consectetur adipisicing elit. Repudiandae cupiditate aspernatur praesentium quos sint aperiam consectetur, aliquid ut perferendis hic veritatis ad cum. Porro eveniet earum iure assumenda quam ipsam!"
+
+    }
     
 
     focus(mainBody, 2)
